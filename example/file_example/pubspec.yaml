@@ -1,0 +1,13 @@
+name: file_example
+description: app_data_migrations 文件状态仓库示例（CLI 友好）。
+publish_to: none
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  app_data_migrations:
+    path: ../../
+
+dev_dependencies:
+  lints: ^4.0.0
