@@ -1,0 +1,15 @@
+name: hive_example
+description: app_data_migrations Hive 状态仓库示例。
+publish_to: none
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  app_data_migrations:
+    path: ../../
+  hive: ^2.2.3
+  path: ^1.9.1
+
+dev_dependencies:
+  lints: ^4.0.0
