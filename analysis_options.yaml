@@ -1,0 +1,11 @@
+include: package:lints/recommended.yaml
+
+linter:
+  rules:
+    - prefer_single_quotes
+    - require_trailing_commas
+    - sort_constructors_first
+
+analyzer:
+  exclude:
+    - 'example/**'
