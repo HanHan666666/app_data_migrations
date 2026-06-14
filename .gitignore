@@ -11,6 +11,9 @@ build/
 .vscode/
 *.log
 
+# Library package：根 pubspec.lock 不入库（example 子项目的会入库）
+/pubspec.lock
+
 # 平台产物
 linux/flutter/ephemeral/
 macos/Flutter/ephemeral/
