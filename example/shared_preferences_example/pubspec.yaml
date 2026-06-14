@@ -1,0 +1,13 @@
+name: shared_preferences_example
+description: app_data_migrations SharedPreferences 风格 KV 仓库完整示例（含文件锁）。
+publish_to: none
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  app_data_migrations:
+    path: ../../
+
+dev_dependencies:
+  lints: ^4.0.0
