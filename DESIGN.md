@@ -713,6 +713,7 @@ dependencies:
 | 跨进程并发安全 | 业务层注入 `MigrationLock` 实现（典型文件锁）；不注入则不保证 |
 | id 永不复用 | 已发布的 V{id} 实现类不得删除或重命名，需要"取消"必须新增 V{id+1} 反向操作 |
 | 单点失败不回滚 | 已 markApplied 的不会撤销；下次启动从失败点继续 |
+| **V 脚本必须幂等** | 框架不检测新装，新装用户也会执行所有 V。详见 `doc/03-迁移脚本编写指南.md` 与 `doc/10-常见问题.md` Q15 |
 | 框架零业务依赖 | 不引入 shared_preferences / hive / path / dart:io / flutter |
 | Dart SDK 下限 | `sdk: '>=3.0.0 <4.0.0'`，确保 `interface class` 可用 |
 

@@ -12,6 +12,10 @@
 - ✅ 完整可测试（框架自带 `InMemoryStateRepository` / `NoOpMigrationLock`）
 - ✅ 跨版本自动补齐（从任意旧版升级，自动执行所有未应用的迁移）
 
+## 重要约束
+
+⚠️ **V 脚本必须幂等**。框架**不检测新装场景**——新装用户也会执行所有 V 脚本。这与 Flyway 默认行为一致。写 V 脚本时必须保证 `up()` 在任何数据状态下都能安全执行（旧数据、已迁移、干净状态）。详见 [迁移脚本编写指南](doc/03-迁移脚本编写指南.md#2-幂等性强制--hard-requirement) 与 [Review Checklist](doc/03-迁移脚本编写指南.md#v-脚本-review-checklist)。
+
 ## 安装
 
 ```yaml
