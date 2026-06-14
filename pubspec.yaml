@@ -1,6 +1,6 @@
 name: app_data_migrations
 description: 轻量级 Dart 应用数据迁移框架，灵感来自 Flyway。按注册顺序自动执行未应用的数据迁移脚本，支持跨进程并发控制。
-version: 0.1.0
+version: 0.2.0
 repository: https://github.com/HanHan666666/app_data_migrations
 issue_tracker: https://github.com/HanHan666666/app_data_migrations/issues
 topics:
@@ -14,4 +14,5 @@ environment:
 
 dev_dependencies:
   lints: ^4.0.0
+  path: ^1.9.0
   test: ^1.25.0

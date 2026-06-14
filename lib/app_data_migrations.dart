@@ -7,7 +7,7 @@
 /// import 'package:app_data_migrations/app_data_migrations.dart';
 ///
 /// final runner = MigrationRunner(
-///   repository: myRepository,
+///   repository: FileMigrationStateRepository(File('/path/state.json')),
 ///   migrations: [V001Init(), V002AddIndex()],
 ///   lock: FileMigrationLock(File('/path/.lock')),
 /// );
@@ -21,3 +21,4 @@ export 'src/migration_lock.dart';
 export 'src/migration_runner.dart';
 export 'src/migration_result.dart';
 export 'src/migration_exceptions.dart';
+export 'src/file_migration_state_repository.dart';

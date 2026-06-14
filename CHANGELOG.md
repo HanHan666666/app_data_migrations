@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.0
+
+### 破坏性变更
+
+- 框架引入 `dart:io` 依赖，不再支持 Flutter Web（桌面端 / 移动端 / 纯 Dart 均可用）
+
+### 新增
+
+- `FileMigrationStateRepository`：框架内置基于 JSON 文件的 [MigrationStateRepository] 实现，让迁移可在应用启动最早期（早于 SharedPreferences / Hive 初始化）执行，统一管理"目录迁移"与"业务级数据修补"等不同层次的迁移
+
+### 文档
+
+- README / DESIGN / doc/04 / doc/09 更新，强调内置 FileRepository 的使用场景
+- 新增 doc/04 章节："何时用 FileRepository vs 自定义 Repository"
+
 ## 0.1.0
 
 首次发布。

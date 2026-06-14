@@ -6,7 +6,8 @@
 
 ## 特性
 
-- ✅ 纯 Dart，零运行时依赖（不依赖 Flutter / shared_preferences / hive / dart:io）
+- ✅ 纯 Dart 框架（依赖 `dart:io`，桌面端 / 移动端 / CLI 可用；**不支持 Flutter Web**）
+- ✅ 框架内置 `FileMigrationStateRepository`，迁移可在应用启动最早期执行（早于 SharedPreferences / Hive 初始化）
 - ✅ 跨进程并发控制（业务层注入文件锁实现）
 - ✅ 失败可定位（业务层捕获 `MigrationFailedException` 决定 UI 兜底）
 - ✅ 完整可测试（框架自带 `InMemoryStateRepository` / `NoOpMigrationLock`）
@@ -36,6 +37,7 @@ dependencies:
 ## 30 秒快速上手
 
 ```dart
+import 'dart:io';
 import 'package:app_data_migrations/app_data_migrations.dart';
 
 // 1. 实现 Migration
@@ -50,11 +52,14 @@ class V001ClearLegacyCache implements Migration {
   }
 }
 
-// 2. 准备 Repository（业务侧基于 SharedPreferences / Hive / 文件等）
-final repository = MyRepository();
+// 2. 用框架内置 FileRepository（推荐：可在应用启动最早期执行）
+final dataDir = Directory('/path/to/app/data'); // 例如 $XDG_DATA_HOME/<app-id>
+final repository = FileMigrationStateRepository(
+  File('${dataDir.path}/.migration_state.json'),
+);
 
 // 3. 准备 Lock（业务侧基于文件锁，可选）
-final lock = MyFileLock(File('/path/.migration.lock'));
+final lock = MyFileLock(File('${dataDir.path}/.migration.lock'));
 
 // 4. 调用 run
 final runner = MigrationRunner(

@@ -34,6 +34,30 @@ abstract interface class MigrationStateRepository {
 | `loadApplied()` | `Future<List<String>>` | 已应用的 id 列表，顺序无关 |
 | `markApplied(id)` | `Future<void>` | 标记 id 已应用，必须幂等 |
 
+## FileMigrationStateRepository（class，框架内置）
+
+```dart
+class FileMigrationStateRepository implements MigrationStateRepository {
+  FileMigrationStateRepository(File stateFile);
+}
+```
+
+基于 JSON 文件的 Repository 实现。文件格式：
+
+```json
+{ "applied": ["v001", "v002"] }
+```
+
+| 参数 | 类型 | 说明 |
+|------|------|------|
+| `stateFile` | `File` | 状态文件路径，建议放在符合 XDG 标准的应用数据目录下 |
+
+特性：
+- 不依赖 SharedPreferences / Hive，可在应用启动最早期执行
+- 文件不存在时视为空状态
+- 文件损坏（JSON 解析失败）时回退到空状态，不阻塞迁移启动
+- `markApplied` 内部去重，幂等
+
 ## MigrationLock（abstract interface class）
 
 ```dart
